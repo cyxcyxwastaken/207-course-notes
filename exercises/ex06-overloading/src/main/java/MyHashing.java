@@ -1,25 +1,32 @@
 /**
  * Exercise (Chapter 2: Classes) — overloading, constructors, and static methods.
- *
+ * <p>
  * "Overloading" means having several methods (or constructors) with the same
  * name that differ in their parameters. Complete the bodies below so the three
  * `hash` methods and the two constructors behave as documented, then run
  * MyHashingTest. Edit only this file.
- *
+ * <p>
  * Relevant reading: 2.4. Constructors, 2.5. Overloading methods, 2.7. Static
  * methods.
  */
 public class MyHashing {
 
-  /** The seed carried by this object; updated by the instance hash methods. */
+  /**
+   * The seed carried by this object; updated by the instance hash methods.
+   */
   private int seed;
 
-  /** A shared constant used by the char-based hash. */
+  /**
+   * A shared constant used by the char-based hash.
+   */
   public static final int MODULO = 42;
 
-  /** Creates a MyHashing whose seed starts at 0. */
+  /**
+   * Creates a MyHashing whose seed starts at 0.
+   */
   public MyHashing() {
     // TODO: this constructor takes no arguments; leave the seed at its default.
+    // seed is already 0
   }
 
   /**
@@ -29,6 +36,7 @@ public class MyHashing {
    */
   public MyHashing(int seed) {
     // TODO: store the parameter in this object's seed field.
+    this.seed = seed;
   }
 
   /**
@@ -39,8 +47,12 @@ public class MyHashing {
    */
   public int hash(int value) {
     // TODO
-    return 0;
+    int prev_seed = this.seed;
+    this.seed = value;
+    return prev_seed;
   }
+
+
 
   /**
    * Stores {@code value} as the new seed and returns the sum of the previous
@@ -52,7 +64,9 @@ public class MyHashing {
    */
   public int hash(char value) {
     // TODO
-    return 0;
+    int prev_seed = this.seed;
+    this.seed = value;
+    return (prev_seed + value) % MODULO;
   }
 
   /**
@@ -65,6 +79,10 @@ public class MyHashing {
    */
   public static int hash(String value) {
     // TODO: String.toCharArray() may help.
-    return 0;
+    int sum_so_far = 0;
+    for (char c: value.toCharArray()){
+      sum_so_far += c;
+    }
+    return sum_so_far;
   }
 }

@@ -208,3 +208,9 @@ FOR STRING:
 char c = s1.charAt(2);  // In Python: s1[2]
 words.charAt
 
+int age = 12;
+
+String a = String.valueOf(age);     // "12"
+String b = Integer.toString(age);   // "12"
+String c = "" + age;                // "12"
+
