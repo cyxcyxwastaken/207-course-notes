@@ -11,6 +11,7 @@
 
     <modules>
         <module>code</module>
+        <module>03-exercises</module>
     </modules>
 
     <properties>
