@@ -18,7 +18,6 @@ public class Box<T> {
    * @param item the value to store
    */
   public void set(T item) {
-    // TODO: store item in this box's field (mind the shadowing — use `this`).
     this.item = item;
   }
 
@@ -28,11 +27,7 @@ public class Box<T> {
    * @return the stored value
    */
   public T get() {
-    // TODO
-    if (this.item == null) {
-      return null;
-    }
-    return this.item;
+    return item;
   }
   /**
    * Returns whether this box is empty (holds no item).
@@ -40,7 +35,6 @@ public class Box<T> {
    * @return true iff no item has been stored
    */
   public boolean isEmpty() {
-    // TODO
     return this.item == null;
   }
 
@@ -55,10 +49,6 @@ public class Box<T> {
    * @return whichever of a and b is greater (a if they are equal)
    */
   public static <T extends Comparable<T>> T max(T a, T b) {
-    // TODO: use a.compareTo(b) to decide which to return.
-    if (a.compareTo(b) > 0){
-      return a;
-    }
-    return b;
+    return a.compareTo(b) >= 0 ? a : b;
   }
 }

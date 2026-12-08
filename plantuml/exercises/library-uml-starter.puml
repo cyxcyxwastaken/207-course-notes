@@ -23,10 +23,19 @@ hide empty members
 abstract class Item {
   - title : String
   - catalogueNumber : String
+  + Item(String catalogueNumber, String title)
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
+interface Borrowable{
+  + borrowable : Boolean
+  + loanPeriod() : Int
+}
+class Book extends Item{
+    + Book(String title, String catalogueNumber)
+    +
+ }
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
